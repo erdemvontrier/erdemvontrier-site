@@ -17,5 +17,5 @@ Kontrol: `https://erdemvontrier.com/api/posts` adresi `[]` göstermeli.
 
 ## Yazı yazmak
 
-`https://erdemvontrier.com/#yaz` adresini aç, yaz, **Yayınla**'ya bas. Şifre ilk seferde sorulur.
+`https://erdemvontrier.com/#yaz` adresini aç, şifreni gir, yaz ve **Yayınla**'ya bas.
 Taslaklar yalnızca yazdığın tarayıcıda durur. Ara sıra **Yedek al**.

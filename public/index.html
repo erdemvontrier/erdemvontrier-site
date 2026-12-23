@@ -112,7 +112,7 @@ footer{color:var(--mute);font-size:14px;padding:22px 0 34px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);margin-top:44px;padding-top:20px}.pn a{text-decoration:none;font-weight:700;line-height:1.3}.pn a:hover{color:var(--hot)}.pn small{display:block;color:var(--mute);font-weight:400}.pn a:last-child{text-align:right;grid-column:2}
 
 /* yazı masası */
-[data-v=yaz] #wrap{display:none}#desk{display:none}
+[data-v=yaz] #wrap{display:none}#desk,[data-v=yaz][data-lock] #desk{display:none}
 [data-v=yaz] #desk{display:grid;grid-template:"h h" auto "l e" minmax(0,1fr)/250px minmax(0,1fr);height:100vh;height:100dvh;font-size:15px;line-height:1.45}
 #dh{grid-area:h;background:var(--red);color:var(--on);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 16px}
 #dh :focus-visible{outline-color:#000}#dh b{font-size:19px;font-weight:850;font-stretch:108%;margin-right:auto}#dh a{font-weight:700;margin-right:6px}
@@ -194,11 +194,11 @@ footer{color:var(--mute);font-size:14px;padding:22px 0 34px}
 
 <!-- Yazı masası: adresin sonuna #yaz ekleyince açılır -->
 <div id="desk">
-  <div id="dh"><b>Yazı masası</b><span class="n" id="pend" hidden></span><a href="#blog">Siteye dön</a><button class="k" id="out" hidden>Şifreyi unut</button><button class="k" id="imp">Yedek yükle</button><button class="k" id="bak">Yedek al</button><button class="k" id="exp">posts.json indir</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+  <div id="dh"><b>Yazı masası</b><span class="n" id="pend" hidden></span><a href="#blog">Siteye dön</a><button class="k" id="out" hidden>Çıkış yap</button><button class="k" id="imp">Yedek yükle</button><button class="k" id="bak">Yedek al</button><button class="k" id="exp">posts.json indir</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
   <div id="dl"><button class="k r" id="new">Yeni yazı</button><div id="items"></div></div>
   <div id="de"></div>
 </div>
-<dialog id="ask"><form method="dialog" id="askf"><b>Yayın şifresi</b><p>Netlify panelinde ADMIN_PASSWORD olarak belirlediğin şifre.</p><input type="text" autocomplete="username" value="erdemvontrier" hidden><input type="password" id="pw" autocomplete="current-password" aria-label="Yayın şifresi" required><p class="er" id="pwe" role="alert" hidden></p><label><input type="checkbox" id="keep">Bu cihazda hatırla</label><div><button class="k r" type="submit">Devam et</button><button class="k" type="button" id="pwx">Vazgeç</button></div></form></dialog>
+<dialog id="ask"><form method="dialog" id="askf"><b>Yazı masası</b><p>Devam etmek için şifreni gir.</p><input type="text" autocomplete="username" value="erdemvontrier" hidden><input type="password" id="pw" autocomplete="current-password" aria-label="Şifre" required><p class="er" id="pwe" role="alert" hidden></p><label><input type="checkbox" id="keep">Bu cihazda hatırla</label><div><button class="k r" type="submit">Devam et</button><button class="k" type="button" id="pwx">Vazgeç</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="imgf" accept="image/*" hidden>
 
@@ -265,10 +265,19 @@ function spy(){if(B.dataset.v!=='ev')return;if(lock)return mark(lock);let c=SEC[
 addEventListener('scroll',spy,{passive:true});
 function route(){const h=location.hash.slice(1),was=B.dataset.v,v=h==='yaz'?'yaz':h==='yazilar'?'liste':h.startsWith('yazi-')?'yazi':'ev';B.dataset.v=v;
  $('home').hidden=v!=='ev';$('page').hidden=v==='ev'||v==='yaz';document.title=v==='yazi'?(pub().find(p=>p.slug===h.slice(5))?.title||'Blog'):v==='yaz'?'Yazı masası':'erdemvontrier.';
- if(v==='yaz'){ls('eb-writer','1');mdReady().catch(()=>{});dl();if(!$('fm')||!cur)editor();return}
+ if(v==='yaz')return gate();
+ if($('ask').open)$('ask').close();
  if(v==='ev'){last();if(was!=='ev'){const s=SEC.includes(h)?$(h):null;s&&h!=='hakkimda'?s.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}spy()}
  else{mark('blog');v==='liste'?list():read(h.slice(5));const y=innerWidth<900?$('page').offsetTop:0;scrollTo({top:y,behavior:'instant'})}}
 addEventListener('hashchange',route);
+/* Yazı masası şifreden sonra açılır. Asıl koruma sunucuda: şifresiz hiçbir şey yayınlanamaz. */
+let ready=false,checked=false;
+function gate(){const here=()=>location.hash==='#yaz',lock=v=>B.toggleAttribute('data-lock',v);
+ if(!ready)return lock(true);
+ const enter=()=>{if(!here())return;lock(false);ls('eb-writer','1');mdReady().catch(()=>{});dl();if(!$('fm')||!cur)editor()};
+ if(!api)return enter();
+ if(pass()){enter();if(!checked){checked=true;hit('auth',{method:'POST'},pass()).then(r=>{if(r.status===401){flush();forget();checked=false;if(here())gate()}}).catch(()=>{})}return}
+ lock(true);if(!$('ask').open)ask().then(()=>{checked=true;enter()},()=>{if(here())location.hash='blog'})}
 function setLang(l){lang=document.documentElement.lang=l;ls('lang',l);all('[data-tr]').forEach(e=>e.textContent=e.dataset[l]);$('lang').textContent=l==='tr'?'EN':'TR';$('lang').setAttribute('aria-label',l==='tr'?'Switch to English':'Türkçeye geç')}
 $('lang').onclick=()=>{setLang(lang==='tr'?'en':'tr');last();if(B.dataset.v==='liste')list();if(B.dataset.v==='yazi')read(location.hash.slice(6))};
 
@@ -346,7 +355,7 @@ function ask(){return new Promise((ok,no)=>{const d=$('ask');$('pw').value='';$(
  $('pwx').onclick=()=>d.close();d.onclose=()=>{$('pw').value='';if(!done)no({cancel:true})};d.showModal();$('pw').focus()})}
 async function call(u,o){if(!pass())await ask();let r=await hit(u,o,pass());if(r.status===401){forget();await ask();r=await hit(u,o,pass())}if(!r.ok)throw{status:r.status};return r}
 const fail=e=>toast(e?.cancel?'Vazgeçildi, yazın bu cihazda kayıtlı':e?.status===413?'Yazı ya da görsel çok büyük':e?.status===503?'Sunucuda ADMIN_PASSWORD ayarlanmamış':'Yayınlanamadı, yazın bu cihazda kayıtlı. Bağlantını kontrol edip tekrar dene.');
-$('out').onclick=()=>{forget();dl();toast('Şifre bu cihazdan silindi')};
+$('out').onclick=()=>{flush();forget();checked=false;cur=null;location.hash='blog';toast('Çıkış yapıldı')};
 
 /* ---------- dosya alıp verme ---------- */
 async function save(name,data){try{if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data});return true}
@@ -368,7 +377,7 @@ addEventListener('touchstart',e=>lit(e.touches[0]),{passive:true});addEventListe
 setLang(lang);route();
 (async()=>{const[a]=await Promise.all([fetch('api/posts').then(r=>r.ok&&/json/.test(r.headers.get('content-type'))?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d))throw 0;api=true;return d}).catch(()=>fetch('posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])),open().then(async d=>{db=d;local=(await readDb()).map(clean)}).catch(()=>canSave=false)]);site=Array.isArray(a)?a.map(clean).filter(p=>p.id):[];
  // Yüklenmiş olanların yerel kopyasına gerek yok
- local=local.filter(p=>!site.some(s=>same(s,p))&&!(p.deleted&&!site.some(s=>s.id===p.id)));route()})();
+ local=local.filter(p=>!site.some(s=>same(s,p))&&!(p.deleted&&!site.some(s=>s.id===p.id)));ready=true;route()})();
 }
 </script>
 </body>
