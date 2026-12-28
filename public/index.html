@@ -71,7 +71,7 @@ h2{font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacing:-.025em;font-s
 .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
 .tags li,.chip{background:#4a1416;color:#ffc9c3;border-radius:5px;padding:3px 11px;font-size:14px;font-weight:600}
 .pj{display:grid;gap:18px;padding:22px 0;text-decoration:none;border-top:1px solid var(--line)}
-.pj:last-of-type{border-bottom:1px solid var(--line)}
+.pj:last-child{border-bottom:1px solid var(--line)}
 @media(min-width:620px){.pj{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:26px;align-items:start}}
 .pj .im{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--up)}
 .pj img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
@@ -81,7 +81,7 @@ h2{font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacing:-.025em;font-s
 .pj .lk{display:block;margin-top:14px;font-weight:700;color:var(--hot);text-decoration:underline;text-underline-offset:5px}
 a.pj:hover h3{color:var(--hot)}a.pj:hover img{transform:scale(1.04)}
 #vel{display:grid;place-items:center;background:#3a0a0c;height:100%;overflow:hidden}
-#vel svg{width:100%;height:100%;display:block}
+.pj .im>svg,#vel svg{width:100%;height:100%;display:block}
 #mail{font-size:clamp(20px,2.7vw,33px);font-weight:800;letter-spacing:-.02em;color:var(--hot);text-underline-offset:7px;text-decoration-thickness:3px;overflow-wrap:anywhere;line-height:1.3}
 #mail:hover{color:#fff}#iletisim p{margin:0 0 16px;max-width:46ch}
 footer{color:var(--mute);font-size:14px;padding:22px 0 34px}
@@ -174,14 +174,17 @@ footer{color:var(--mute);font-size:14px;padding:22px 0 34px}
         <ul class="tags"><li>Unity</li><li>C#</li><li>C++</li><li>HTML / CSS / JS</li><li data-tr="Oyun tasarımı" data-en="Game design">Oyun tasarımı</li><li>Git</li></ul>
       </section>
       <section id="projeler"><h2 data-tr="Projeler" data-en="Projects">Projeler</h2>
-        <!-- Görselin hazır olunca #vel kutusunu <img src="velmora.webp" alt="VELMORA"> ile değiştir -->
-        <div class="pj"><div class="im"><div id="vel"><svg viewBox="0 0 320 200" role="img" aria-label="VELMORA"><rect width="320" height="200" fill="#3a0a0c"/><circle cx="160" cy="92" r="68" fill="#ee2b2b"/><path d="M0 142 34 128 60 138 92 118 124 136 160 124 198 138 232 116 262 136 292 126 320 140V200H0z" fill="#1d0708"/><g transform="rotate(24 160 132)" fill="#0c0909"><circle cx="160" cy="31" r="5"/><path d="M157.500 34h5v17h-5zM143 47q17 7 34 0l2 5q-19 8-38 0zM154.500 54h11l-1.500 84h-8z"/></g><path d="M118 134 134 128 160 120 184 131 200 140V160H118z" fill="#1d0708"/><path d="M0 160 70 150 150 158 240 148 320 158V200H0z" fill="#0c0909"/><text x="160" y="186" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="23" letter-spacing="7" fill="#f8efed">VELMORA</text></svg></div></div>
-          <div><p class="st" data-tr="// Geliştiriliyor, 2027'de bitmesi planlanıyor" data-en="// In development, planned for 2027">// Geliştiriliyor, 2027'de bitmesi planlanıyor</p><h3>VELMORA</h3><p data-tr="Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor." data-en="A 2D souls-like game I'm making in Unity. Designed for desktop and mobile.">Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor.</p>
-          <ul class="tags"><li>Unity</li><li>2D</li><li>Souls-like</li><li data-tr="Masaüstü" data-en="Desktop">Masaüstü</li><li data-tr="Mobil" data-en="Mobile">Mobil</li></ul></div></div>
+        <div class="pj"><div class="im"><svg viewBox="0 0 320 200" role="img" aria-label="Database"><rect width="320" height="200" fill="#3a0a0c"/><text x="160" y="107" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="24" letter-spacing="-.4" fill="#f8efed">database</text></svg></div>
+          <div><p class="st" data-tr="// Yakında" data-en="// Coming soon">// Yakında</p><h3 data-tr="Toptan Sipariş Sistemi" data-en="Wholesale Order System">Toptan Sipariş Sistemi</h3><p data-tr="Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor." data-en="A database project for clothing wholesalers. Businesses order online and stock updates automatically.">Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor.</p>
+          <ul class="tags"><li>MS SQL Server</li><li>ASP.NET Core</li><li data-tr="Veritabanı" data-en="Database">Veritabanı</li><li>Web</li></ul></div></div>
         <a class="pj" href="https://erdemvontrier.itch.io/absorb" target="_blank" rel="noopener noreferrer"><div class="im"><img src="absorb.webp" alt="Absorb" width="1919" height="1079"></div>
           <div><h3>Absorb</h3><p data-tr="Bir aksiyon deneyimi. Zorlu koşullarda hayatta kal ve güçlen." data-en="An action experience. Survive and thrive in harsh conditions.">Bir aksiyon deneyimi. Zorlu koşullarda hayatta kal ve güçlen.</p><ul class="tags"><li>Unity</li><li>C#</li><li data-tr="Aksiyon" data-en="Action">Aksiyon</li></ul><span class="lk" data-tr="itch.io'da oyna" data-en="Play on itch.io">itch.io'da oyna</span></div></a>
         <a class="pj" href="https://aeternmstudios.itch.io/bubble-up-adventures" target="_blank" rel="noopener noreferrer"><div class="im"><img src="bubble-up.png" alt="Bubble Up" width="315" height="250"></div>
           <div><h3>Bubble Up</h3><p data-tr="Balonunu engellerin arasından geçirdiğin hızlı tempolu bir mobil oyun. Öğrenmesi kolay, ustalaşması zor." data-en="A fast-paced mobile game where you steer your bubble through obstacles. Easy to learn, difficult to master.">Balonunu engellerin arasından geçirdiğin hızlı tempolu bir mobil oyun. Öğrenmesi kolay, ustalaşması zor.</p><ul class="tags"><li>libGDX</li><li>Java</li><li data-tr="Mobil" data-en="Mobile">Mobil</li></ul><span class="lk" data-tr="itch.io'da oyna" data-en="Play on itch.io">itch.io'da oyna</span></div></a>
+        <!-- Görselin hazır olunca #vel kutusunu <img src="velmora.webp" alt="VELMORA"> ile değiştir -->
+        <div class="pj"><div class="im"><div id="vel"><svg viewBox="0 0 320 200" role="img" aria-label="VELMORA"><rect width="320" height="200" fill="#3a0a0c"/><circle cx="160" cy="92" r="68" fill="#ee2b2b"/><path d="M0 142 34 128 60 138 92 118 124 136 160 124 198 138 232 116 262 136 292 126 320 140V200H0z" fill="#1d0708"/><g transform="rotate(24 160 132)" fill="#0c0909"><circle cx="160" cy="31" r="5"/><path d="M157.500 34h5v17h-5zM143 47q17 7 34 0l2 5q-19 8-38 0zM154.500 54h11l-1.500 84h-8z"/></g><path d="M118 134 134 128 160 120 184 131 200 140V160H118z" fill="#1d0708"/><path d="M0 160 70 150 150 158 240 148 320 158V200H0z" fill="#0c0909"/><text x="160" y="186" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="23" letter-spacing="7" fill="#f8efed">VELMORA</text></svg></div></div>
+          <div><p class="st" data-tr="// Geliştiriliyor, 2027'de bitmesi planlanıyor" data-en="// In development, planned for 2027">// Geliştiriliyor, 2027'de bitmesi planlanıyor</p><h3>VELMORA</h3><p data-tr="Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor." data-en="A 2D souls-like game I'm making in Unity. Designed for desktop and mobile.">Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor.</p>
+          <ul class="tags"><li>Unity</li><li>2D</li><li>Souls-like</li><li data-tr="Masaüstü" data-en="Desktop">Masaüstü</li><li data-tr="Mobil" data-en="Mobile">Mobil</li></ul></div></div>
       </section>
       <section id="blog"><h2>Blog</h2><div id="last"></div></section>
       <section id="iletisim"><h2 data-tr="Konuşalım" data-en="Let's talk">Konuşalım</h2>
