@@ -76,6 +76,9 @@ footer>span{margin-right:auto}footer a{display:inline-flex;align-items:center;mi
  #grid{grid-template-columns:minmax(0,1fr);gap:44px}
 }
 
+.pj .tx{height:100%;display:grid;place-items:center;padding:20px;text-align:center;background:#dbe8f1;font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.03em;overflow-wrap:anywhere}
+#pjl:not(:empty){margin-top:36px}
+
 /* blog */
 .none{background:var(--up);border-radius:18px;padding:30px 26px}.none b{display:block;font-weight:600;font-size:21px;line-height:1.2;margin-bottom:6px}.none span{color:var(--mute)}
 .po{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 22px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
@@ -106,7 +109,7 @@ footer>span{margin-right:auto}footer a{display:inline-flex;align-items:center;mi
 [data-v=yaz] #wrap{display:none}#desk,[data-v=yaz][data-lock] #desk{display:none}
 [data-v=yaz] #desk{display:grid;grid-template:"h h" auto "l e" minmax(0,1fr)/250px minmax(0,1fr);height:100vh;height:100dvh;font-size:15px;line-height:1.45}
 #dh{grid-area:h;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 16px}
-#dh b{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-right:auto}#dh a{font-weight:700;margin-right:6px}
+#dh b{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-right:10px}#dh nav{display:flex;gap:4px;margin-right:auto}#dh nav a{display:flex;align-items:center;min-height:40px;padding:0 14px;margin:0;border-radius:6px;text-decoration:none;color:var(--mute)}#dh nav a:hover{color:var(--ink)}#dh nav a[aria-current]{background:#dcebd3;color:var(--ink)}#dh a{font-weight:700;margin-right:6px}
 .k{min-height:40px;padding:0 14px;border-radius:6px;font-weight:700;background:var(--up2);color:var(--ink);white-space:nowrap}.k:hover{background:#d9dfe2}.k:disabled{opacity:.4;cursor:default}
 .k.r{background:var(--red);color:var(--on)}.k.r:hover{background:#363c42}
 #dl{grid-area:l;background:var(--up);overflow:auto;padding:12px}
@@ -129,6 +132,18 @@ footer>span{margin-right:auto}footer a{display:inline-flex;align-items:center;mi
 #act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#act span{color:var(--mute);margin-left:auto;font-size:14px}
 #dh .n{background:#dcebd3;border-radius:5px;padding:3px 9px;font-size:13px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;border-radius:8px;padding:11px 18px;z-index:9;max-width:calc(100% - 32px);font-size:15px}
+/* proje masası */
+[data-d=proje] :is(#dl,#de,#imp,#bak,#exp,#pend),body:not([data-d=proje]) #pm{display:none!important}
+#pm{grid-area:2/1/3/3;display:grid;grid-template-columns:380px minmax(0,1fr);min-height:0}
+#pl{background:var(--up);overflow:auto;padding:14px}#pe{overflow:auto;padding:20px 24px 40px}
+#ps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}#ps p{flex-basis:100%;margin:0;color:var(--mute);font-size:14px}
+.pr{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px;margin-bottom:6px}.pr.on{border-color:var(--hot);background:#f3f9ef}.pr.dg{opacity:.4}
+.pr .t{flex:1;text-align:left;min-height:44px;padding:2px 8px;border-radius:5px}.pr .t b{display:block;line-height:1.25}.pr .t small{color:var(--mute);font-size:13px}
+.pr .h{cursor:grab;color:var(--mute);padding:0 4px;font-size:18px;user-select:none}.pr .m{width:40px;height:44px;border-radius:5px;font-size:18px}.pr .m:hover{background:var(--up2)}.pr .m:disabled{opacity:.25;cursor:default;background:none}
+#pf{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}#pf .fd{margin-bottom:14px}#pf textarea{font-size:16px;line-height:1.5;background:var(--up);border:1px solid var(--line);border-radius:6px;padding:9px 11px;color:var(--ink);width:100%;min-height:96px;resize:vertical}
+#pv2{position:sticky;top:0}#pv2>small{display:block;color:var(--mute);font-weight:600;margin-bottom:8px}#pa,.pa{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}#pb{display:none}
+#pe .em{margin:12vh auto 0;text-align:center;max-width:40ch;color:var(--mute)}#pe .em b{display:block;color:var(--ink);font-size:24px;font-weight:650;margin-bottom:8px}
+@media(max-width:1180px){#pf{grid-template-columns:minmax(0,1fr)}#pv2{position:static;max-width:420px}}
 #a-back{display:none}summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:8px}summary::before{content:"+";color:var(--hot);font-size:20px;width:14px}[open]>summary::before{content:"−"}
 @media(max-width:900px){
  [data-v=yaz] #desk{display:block;height:auto}#dl{overflow:visible;background:none;padding:16px}#dl .it{padding:13px 14px;background:var(--up);margin-bottom:7px;font-size:17px}
@@ -138,6 +153,7 @@ footer>span{margin-right:auto}footer a{display:inline-flex;align-items:center;mi
  #fm{padding:12px 16px 24px}.k,#bar2 button{min-height:44px}#a-back{display:inline-block}#act span{margin:0;width:100%}
  #bar2{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:5px 16px;border-radius:0}#bar2 button{flex:none;min-width:44px;background:var(--up2)}
  #f-body{min-height:56dvh;font-size:16px}.k{padding:0 13px}
+ #pm{display:block}#pl{overflow:visible;background:none;padding:16px}#pe{overflow:visible;padding:16px}#pb{display:inline-block}[data-pc] #pl,body:not([data-pc]) #pe{display:none}.pr .h{display:none}.pr .m{width:44px}
 }
 #ask{border:0;border-radius:12px;background:#fff;color:var(--ink);padding:26px;width:min(420px,calc(100% - 32px));box-shadow:0 20px 80px #15181b40}#ask::backdrop{background:#15181b66}
 #ask b{font-size:24px;line-height:1.15;display:block;font-weight:650}#ask p{margin:8px 0 16px;color:var(--mute);font-size:16px;line-height:1.5}
@@ -169,19 +185,20 @@ footer>span{margin-right:auto}footer a{display:inline-flex;align-items:center;mi
         <p data-tr="Oyun yapmayı seven bir geliştirici ve tasarımcıyım. Kolay başlanan ama bırakması zor, küçük ve cilalı fikirleri severim. Yaratıcı fikirleri etkileşimli deneyimlere dönüştürüyorum." data-en="I'm a developer and designer who loves making games. I like small, polished ideas that are easy to pick up and hard to put down. I turn creative ideas into interactive experiences.">Oyun yapmayı seven bir geliştirici ve tasarımcıyım. Kolay başlanan ama bırakması zor, küçük ve cilalı fikirleri severim. Yaratıcı fikirleri etkileşimli deneyimlere dönüştürüyorum.</p>
         <ul class="tags"><li>Unity</li><li>C#</li><li>C++</li><li>HTML / CSS / JS</li><li data-tr="Oyun tasarımı" data-en="Game design">Oyun tasarımı</li><li>Git</li></ul>
       </section>
-      <section id="projeler"><h2 data-tr="Projeler" data-en="Projects">Projeler</h2><div id="grid">
-        <div class="pj"><div class="im"><svg viewBox="0 0 320 200" role="img" aria-label="Database"><rect width="320" height="200" fill="#dbe8f1"/><text x="160" y="107" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="24" letter-spacing="-.7" fill="#15181b">database</text></svg></div>
+      <section id="projeler"><h2 data-tr="Projeler" data-en="Projects">Projeler</h2>
+        <!-- Buradakiler başlangıç listesi. Yazı masasının Projeler bölümünden kaydedince sitede o liste görünür. -->
+        <div id="grid">
+        <div class="pj"><div class="im"><svg data-art="database" viewBox="0 0 320 200" role="img" aria-label="Database"><rect width="320" height="200" fill="#dbe8f1"/><text x="160" y="107" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="24" letter-spacing="-.7" fill="#15181b">database</text></svg></div>
           <div><p class="st" data-tr="Yakında" data-en="Coming soon">Yakında</p><h3 data-tr="Toptan Sipariş Sistemi" data-en="Wholesale Order System">Toptan Sipariş Sistemi</h3><p data-tr="Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor." data-en="A database project for clothing wholesalers. Businesses order online and stock updates automatically.">Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor.</p>
           <ul class="tags"><li>MS SQL Server</li><li>ASP.NET Core</li><li data-tr="Veritabanı" data-en="Database">Veritabanı</li><li>Web</li></ul></div></div>
         <a class="pj" href="https://erdemvontrier.itch.io/absorb" target="_blank" rel="noopener noreferrer"><div class="im"><img src="absorb.webp" alt="Absorb" width="1919" height="1079"></div>
           <div><h3>Absorb</h3><p data-tr="Bir aksiyon deneyimi. Zorlu koşullarda hayatta kal ve güçlen." data-en="An action experience. Survive and thrive in harsh conditions.">Bir aksiyon deneyimi. Zorlu koşullarda hayatta kal ve güçlen.</p><ul class="tags"><li>Unity</li><li>C#</li><li data-tr="Aksiyon" data-en="Action">Aksiyon</li></ul><span class="lk" data-tr="itch.io'da oyna" data-en="Play on itch.io">itch.io'da oyna</span></div></a>
         <a class="pj" href="https://aeternmstudios.itch.io/bubble-up-adventures" target="_blank" rel="noopener noreferrer"><div class="im"><img src="bubble-up.png" alt="Bubble Up" width="315" height="250"></div>
           <div><h3>Bubble Up</h3><p data-tr="Balonunu engellerin arasından geçirdiğin hızlı tempolu bir mobil oyun. Öğrenmesi kolay, ustalaşması zor." data-en="A fast-paced mobile game where you steer your bubble through obstacles. Easy to learn, difficult to master.">Balonunu engellerin arasından geçirdiğin hızlı tempolu bir mobil oyun. Öğrenmesi kolay, ustalaşması zor.</p><ul class="tags"><li>libGDX</li><li>Java</li><li data-tr="Mobil" data-en="Mobile">Mobil</li></ul><span class="lk" data-tr="itch.io'da oyna" data-en="Play on itch.io">itch.io'da oyna</span></div></a>
-        <!-- Görselin hazır olunca #vel kutusunu <img src="velmora.webp" alt="VELMORA"> ile değiştir -->
-        <div class="pj"><div class="im"><div id="vel"><svg viewBox="0 0 320 200" role="img" aria-label="VELMORA"><rect width="320" height="200" fill="#24407c"/><circle cx="160" cy="92" r="68" fill="#f6ead0"/><path d="M0 142 34 128 60 138 92 118 124 136 160 124 198 138 232 116 262 136 292 126 320 140V200H0z" fill="#172a59"/><g transform="rotate(24 160 132)" fill="#0e1b3f"><circle cx="160" cy="31" r="5"/><path d="M157.500 34h5v17h-5zM143 47q17 7 34 0l2 5q-19 8-38 0zM154.500 54h11l-1.500 84h-8z"/></g><path d="M118 134 134 128 160 120 184 131 200 140V160H118z" fill="#172a59"/><path d="M0 160 70 150 150 158 240 148 320 158V200H0z" fill="#0e1b3f"/><text x="160" y="186" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="650" font-size="23" letter-spacing="7" fill="#f6ead0">VELMORA</text></svg></div></div>
+        <div class="pj"><div class="im"><div id="vel"><svg data-art="velmora" viewBox="0 0 320 200" role="img" aria-label="VELMORA"><rect width="320" height="200" fill="#24407c"/><circle cx="160" cy="92" r="68" fill="#f6ead0"/><path d="M0 142 34 128 60 138 92 118 124 136 160 124 198 138 232 116 262 136 292 126 320 140V200H0z" fill="#172a59"/><g transform="rotate(24 160 132)" fill="#0e1b3f"><circle cx="160" cy="31" r="5"/><path d="M157.500 34h5v17h-5zM143 47q17 7 34 0l2 5q-19 8-38 0zM154.500 54h11l-1.500 84h-8z"/></g><path d="M118 134 134 128 160 120 184 131 200 140V160H118z" fill="#172a59"/><path d="M0 160 70 150 150 158 240 148 320 158V200H0z" fill="#0e1b3f"/><text x="160" y="186" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="650" font-size="23" letter-spacing="7" fill="#f6ead0">VELMORA</text></svg></div></div>
           <div><p class="st" data-tr="Geliştiriliyor, 2027'de bitmesi planlanıyor" data-en="In development, planned for 2027">Geliştiriliyor, 2027'de bitmesi planlanıyor</p><h3>VELMORA</h3><p data-tr="Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor." data-en="A 2D souls-like game I'm making in Unity. Designed for desktop and mobile.">Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor.</p>
           <ul class="tags"><li>Unity</li><li>2D</li><li>Souls-like</li><li data-tr="Masaüstü" data-en="Desktop">Masaüstü</li><li data-tr="Mobil" data-en="Mobile">Mobil</li></ul></div></div>
-      </div></section>
+      </div><div id="pjl"></div></section>
       <section id="blog"><h2>Blog</h2><div id="last"></div></section>
       <section id="iletisim"><h2 data-tr="Konuşalım" data-en="Let's talk">Konuşalım</h2>
         <p data-tr="Bana ulaşmanın en hızlı yolu e-posta. Düzenli bakıyorum, en kısa sürede dönerim." data-en="The fastest way to reach me is email. I check it regularly and reply as soon as I can.">Bana ulaşmanın en hızlı yolu e-posta. Düzenli bakıyorum, en kısa sürede dönerim.</p>
@@ -195,9 +212,10 @@ footer>span{margin-right:auto}footer a{display:inline-flex;align-items:center;mi
 
 <!-- Yazı masası: adresin sonuna #yaz ekleyince açılır -->
 <div id="desk">
-  <div id="dh"><b>Yazı masası</b><span class="n" id="pend" hidden></span><a href="#blog">Siteye dön</a><button class="k" id="out" hidden>Çıkış yap</button><button class="k" id="imp">Yedek yükle</button><button class="k" id="bak">Yedek al</button><button class="k" id="exp">posts.json indir</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+  <div id="dh"><b>Yazı masası</b><nav aria-label="Masa"><a href="#yaz">Yazılar</a><a href="#proje-masasi">Projeler</a></nav><span class="n" id="pend" hidden></span><a href="#blog">Siteye dön</a><button class="k" id="out" hidden>Çıkış yap</button><button class="k" id="imp">Yedek yükle</button><button class="k" id="bak">Yedek al</button><button class="k" id="exp">posts.json indir</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
   <div id="dl"><button class="k r" id="new">Yeni yazı</button><div id="items"></div></div>
   <div id="de"></div>
+  <div id="pm"><div id="pl"></div><div id="pe"></div></div>
 </div>
 <dialog id="ask"><form method="dialog" id="askf"><b>Yazı masası</b><p>Devam etmek için şifreni gir.</p><input type="text" autocomplete="username" value="erdemvontrier" hidden><input type="password" id="pw" autocomplete="current-password" aria-label="Şifre" required><p class="er" id="pwe" role="alert" hidden></p><label><input type="checkbox" id="keep">Bu cihazda hatırla</label><div><button class="k r" type="submit">Devam et</button><button class="k" type="button" id="pwx">Vazgeç</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
@@ -244,7 +262,7 @@ const day=d=>{const[y,m,g]=d.split('-').map(Number);return new Date(y,m-1,g).toL
 const deskLink=()=>ls('eb-writer')?` <a class="more" href="#yaz">${L('Yazı masasını aç','Open writing desk')}</a>`:'';
 const card=p=>`<a class="po" href="#yazi-${p.slug}"><h3>${esc(p.title||L('Başlıksız','Untitled'))}</h3>${p.cover&&src(p,p.cover)?`<img src="${esc(src(p,p.cover))}" alt="" loading="lazy">`:''}${p.summary?`<p>${esc(p.summary)}</p>`:''}<small>${p.pinned?L('Sabit, ','Pinned, '):''}${day(p.date)}, ${mins(p)}${isLoc(p)?L(', yayında değil',', not live'):''}</small></a>`;
 const none=()=>`<div class="none"><b>${L('Henüz yazı yok','No posts yet')}</b><span>${L('İlk yazı yayınlandığında burada görünecek.','The first post will appear here.')}</span></div>`;
-function last(){const a=pub();$('last').innerHTML=(a.length?a.slice(0,3).map(card).join('')+`<a class="more" href="#yazilar">${L('Tüm yazılar','All posts')} (${a.length})</a>`:none())+deskLink()}
+function last(){$('pjl').innerHTML=ls('eb-writer')?`<a class="more" href="#proje-masasi">${L('Projeleri düzenle','Edit projects')}</a>`:'';const a=pub();$('last').innerHTML=(a.length?a.slice(0,3).map(card).join('')+`<a class="more" href="#yazilar">${L('Tüm yazılar','All posts')} (${a.length})</a>`:none())+deskLink()}
 let q='',tag='';
 function list(){const a=pub(),T=[...new Set(a.flatMap(p=>p.tags))].sort((x,y)=>x.localeCompare(y,'tr'));if(!T.includes(tag))tag='';
  $('page').innerHTML=`<a class="back" href="#blog">${L('Ana sayfa','Home')}</a><h2>${L('Tüm yazılar','All posts')}</h2>`+(a.length?`<div class="fl"><input id="bq" type="search" aria-label="${L('Yazılarda ara','Search posts')}" placeholder="${L('Yazılarda ara','Search posts')}">${T.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}</button>`).join('')}</div><div id="res"></div>`:none())+deskLink();
@@ -264,7 +282,8 @@ let lock='';for(const e of['wheel','touchmove','keydown'])addEventListener(e,()=
 $('nav').onclick=e=>{const a=e.target.closest('a');if(a){lock=a.hash.slice(1);if(B.dataset.v==='ev')mark(lock)}};
 function spy(){if(B.dataset.v!=='ev')return;if(lock)return mark(lock);let c='';for(const s of SEC)if($(s).getBoundingClientRect().top<innerHeight*.4&&scrollY>60)c=s;if(scrollY>60&&innerHeight+scrollY>document.documentElement.scrollHeight-6)c='iletisim';mark(c)}
 addEventListener('scroll',spy,{passive:true});
-function route(){const h=location.hash.slice(1),was=B.dataset.v,v=h==='yaz'?'yaz':h==='yazilar'?'liste':h.startsWith('yazi-')?'yazi':'ev';B.dataset.v=v;
+const desk=h=>h==='yaz'||h==='proje-masasi';
+function route(){const h=location.hash.slice(1),was=B.dataset.v,v=desk(h)?'yaz':h==='yazilar'?'liste':h.startsWith('yazi-')?'yazi':'ev';B.dataset.v=v;if(v==='yaz'){B.dataset.d=h==='yaz'?'yazi':'proje';all('#dh nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
  $('home').hidden=v!=='ev';$('page').hidden=v==='ev'||v==='yaz';document.title=v==='yazi'?(pub().find(p=>p.slug===h.slice(5))?.title||'Blog'):v==='yaz'?'Yazı masası':'erdemvontrier.';
  if(v==='yaz')return gate();
  if($('ask').open)$('ask').close();
@@ -273,14 +292,14 @@ function route(){const h=location.hash.slice(1),was=B.dataset.v,v=h==='yaz'?'yaz
 addEventListener('hashchange',route);
 /* Yazı masası şifreden sonra açılır. Asıl koruma sunucuda: şifresiz hiçbir şey yayınlanamaz. */
 let ready=false,checked=false;
-function gate(){const here=()=>location.hash==='#yaz',lock=v=>B.toggleAttribute('data-lock',v);
+function gate(){const here=()=>desk(location.hash.slice(1)),lock=v=>B.toggleAttribute('data-lock',v);
  if(!ready)return lock(true);
- const enter=()=>{if(!here())return;lock(false);ls('eb-writer','1');mdReady().catch(()=>{});dl();if(!$('fm')||!cur)editor()};
+ const enter=()=>{if(!here())return;lock(false);ls('eb-writer','1');mdReady().catch(()=>{});dl();if(!$('fm')||!cur)editor();if(B.dataset.d==='proje')desk2()};
  if(!api)return enter();
  if(pass()){enter();if(!checked){checked=true;hit('auth',{method:'POST'},pass()).then(r=>{if(r.status===401){flush();forget();checked=false;if(here())gate()}}).catch(()=>{})}return}
  lock(true);if(!$('ask').open)ask().then(()=>{checked=true;enter()},()=>{if(here())location.hash='blog'})}
 function setLang(l){lang=document.documentElement.lang=l;ls('lang',l);all('[data-tr]').forEach(e=>e.textContent=e.dataset[l]);$('lang').textContent=l==='tr'?'EN':'TR';$('lang').setAttribute('aria-label',l==='tr'?'Switch to English':'Türkçeye geç')}
-$('lang').onclick=()=>{setLang(lang==='tr'?'en':'tr');film();last();if(B.dataset.v==='liste')list();if(B.dataset.v==='yazi')read(location.hash.slice(6))};
+$('lang').onclick=()=>{setLang(lang==='tr'?'en':'tr');film();last();grid();if(B.dataset.v==='liste')list();if(B.dataset.v==='yazi')read(location.hash.slice(6))};
 
 /* ---------- yazı masası ---------- */
 function dl(){const a=merged().sort((x,y)=>y.updated-x.updated);$('items').innerHTML=a.map(p=>`<button class="it" data-id="${esc(p.id)}" ${cur?.id===p.id?'aria-current="true"':''}><b>${esc(p.title||'Başlıksız')}</b><small>${p.status==='draft'?'Taslak':isLoc(p)?(api&&site.some(s=>s.id===p.id)?'Yayında, son değişiklikler yayınlanmadı':'Siteye yüklenmedi'):'Yayında'}</small></button>`).join('');
@@ -339,7 +358,8 @@ function link(){const T=$('f-body'),s=T.selectionStart,v=T.value.slice(s,T.selec
 function code(){const T=$('f-body'),v=T.value.slice(T.selectionStart,T.selectionEnd);v&&!v.includes('\n')?wrap('`','`',''):ins('\n```\n'+(v||'kod')+'\n```\n')}
 let forCover=false;function img(c){forCover=c;$('imgf').value='';$('imgf').click()}
 $('imgf').onchange=e=>addImgs([...e.target.files],forCover);
-async function addImgs(fs,cover){for(const f of fs){try{const b=await createImageBitmap(f),k=Math.min(1,1400/b.width),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.8);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.82);
+async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,1400/b.width),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);const u=c.toDataURL('image/webp',.8);return u.startsWith('data:image/webp')?u:c.toDataURL('image/jpeg',.82)}
+async function addImgs(fs,cover){for(const f of fs){try{const u=await shrink(f);
   const i='g'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);cur.images[i]=u;if(cover){cur.cover='img:'+i;$('de').lab()}else ins(`\n![${f.name.replace(/\.\w+$/,'').replace(/[\[\]]/g,'')}](img:${i})\n`);changed();pv()}catch(e){toast(f.name+' açılamadı. JPEG, PNG ya da WebP dene.')}}}
 function prune(){for(const i in cur.images)if(cur.cover!=='img:'+i&&!cur.body.includes(`(img:${i})`))delete cur.images[i]}
 
@@ -369,6 +389,54 @@ $('bak').onclick=async()=>{await flush();const a=structuredClone(merged());
 $('imp').onclick=()=>{$('impf').value='';$('impf').click()};
 $('impf').onchange=async e=>{try{await flush();const a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a))throw 0;let n=0;for(const r of a){const p=clean(r);if(!p.id)continue;const i=local.findIndex(x=>x.id===p.id);if(i<0)local.push(p);else if(p.updated>local[i].updated)local[i]=p;else continue;n++}await store();cur=null;dl();editor();toast(n+' yazı yüklendi')}catch(x){toast('Bu dosya bir blog yedeği değil')}};
 
+/* ---------- projeler ---------- */
+/* pj: sunucudaki liste, null ise sayfadaki başlangıç listesi geçerli. pd: masada düzenlenen kopya. */
+const ART=Object.fromEntries(all('[data-art]').map(e=>[e.dataset.art,e.outerHTML]));
+const PJ0=all('#grid .pj').map((e,i)=>{const g=s=>e.querySelector(s),tr=x=>x?x.dataset.tr||x.textContent:'',en=x=>x?.dataset.en||'',li=all('li',e),a=g('[data-art]');
+ return{id:'ilk'+i,title:tr(g('h3')),titleEn:en(g('h3')),status:tr(g('.st')),statusEn:en(g('.st')),text:tr(g('p:not(.st)')),textEn:en(g('p:not(.st)')),tags:li.map(tr),tagsEn:li.some(x=>x.dataset.en)?li.map(x=>en(x)||tr(x)):[],url:e.getAttribute('href')||'',link:tr(g('.lk')),linkEn:en(g('.lk')),image:a?'art:'+a.dataset.art:g('img').getAttribute('src'),hidden:false}});
+let pj=null,rev=0,pok=false,pd=null,pc=null,psave=false;const pics={};
+const pic=p=>{const i=p.image||'';if(i.startsWith('art:')&&ART[i.slice(4)])return ART[i.slice(4)];const u=i.startsWith('img:')?pics[i.slice(4)]||'api/img/'+i.slice(4):/^[\w-]+\.\w+$/.test(i)?i:'';return u?`<img src="${esc(u)}" alt="${esc(p.title)}" loading="lazy">`:`<div class="tx">${esc(L(p.title,p.titleEn||p.title)||'Proje adı')}</div>`};
+function pcard(p){const T=k=>esc(L(p[k],p[k+'En']||p[k])),tg=lang==='en'&&p.tagsEn.length?p.tagsEn:p.tags,u=/^https?:\/\//i.test(p.url)?p.url:'';
+ return`<${u?`a href="${esc(u)}" target="_blank" rel="noopener noreferrer"`:'div'} class="pj"><div class="im">${pic(p)}</div><div>${p.status?`<p class="st">${T('status')}</p>`:''}<h3>${T('title')||'Proje adı'}</h3>${p.text?`<p>${T('text')}</p>`:''}${tg.length?`<ul class="tags">${tg.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${u?`<span class="lk">${T('link')||L('Projeyi aç','Open project')}</span>`:''}</div></${u?'a':'div'}>`}
+function grid(){if(pj)$('grid').innerHTML=pj.filter(p=>!p.hidden).map(pcard).join('')}
+const setPj=d=>{if(!d||!Array.isArray(d.items)&&d.items!==null)throw 0;pok=true;rev=d.rev;pj=d.items;grid()};
+const getPj=()=>fetch('api/projects').then(r=>r.ok&&/json/.test(r.headers.get('content-type'))?r.json():Promise.reject()).then(setPj);
+const pdirty=()=>!!pd&&!same(pd,pj||PJ0);
+addEventListener('beforeunload',e=>{if(pdirty())e.preventDefault()});
+function desk2(){if(!pd)pd=structuredClone(pj||PJ0);plist();pform()}
+function pstat(){const d=pdirty();$('p-save').disabled=!d||!pok||psave;$('p-undo').hidden=!d||psave;$('p-st').textContent=psave?'Kaydediliyor':!pok?'Sunucuya ulaşılamadı, kaydetme kapalı. Sayfayı yenileyip tekrar dene.':d?'Kaydedilmemiş değişiklik var. Kaydedene kadar sitede görünmez.':'Sitede görünen liste bu.'}
+function plist(){$('pl').innerHTML=`<div id="ps"><button class="k r" id="p-save">Siteye kaydet</button><button class="k" id="p-new">Yeni proje</button><button class="k" id="p-undo">Geri al</button><p id="p-st" role="status"></p></div>`+pd.map((p,i)=>`<div class="pr${p===pc?' on':''}" draggable="true" data-i="${i}"><span class="h" aria-hidden="true">⠿</span><button class="t" data-a="ac"><b>${esc(p.title||'Adsız proje')}</b><small>${p.hidden?'Gizli':i+1+'. sırada'}</small></button><button class="m" data-a="yu" aria-label="${esc(p.title)} yukarı taşı" ${i?'':'disabled'}>↑</button><button class="m" data-a="as" aria-label="${esc(p.title)} aşağı taşı" ${i<pd.length-1?'':'disabled'}>↓</button></div>`).join('');
+ $('p-save').onclick=psaveAll;$('p-undo').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.textContent='Hepsini geri al?';return}pd=structuredClone(pj||PJ0);pc=null;desk2();toast('Değişiklikler geri alındı')};
+ $('p-new').onclick=()=>{pc={id:'j'+Date.now().toString(36),title:'',titleEn:'',status:'',statusEn:'',text:'',textEn:'',tags:[],tagsEn:[],url:'',link:'',linkEn:'',image:'',hidden:false};pd.unshift(pc);desk2();$('pe').scrollTop=0;$('q-title').focus()};pstat()}
+const pmove=(a,b)=>{if(b<0||b>=pd.length||a===b)return;pd.splice(b,0,...pd.splice(a,1));plist()};
+$('pl').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||psave)return;const i=+b.closest('.pr').dataset.i,a=b.dataset.a;if(a==='ac'){pc=pd[i];desk2();if(innerWidth<=900)scrollTo(0,0);return}
+ const n=a==='yu'?i-1:i+1;pmove(i,n);const w=$('pl').querySelector(`.pr[data-i="${n}"]`),t=w.querySelector(`[data-a=${a}]`);(t.disabled?w.querySelector(`[data-a=${a==='yu'?'as':'yu'}]`):t).focus()};
+// Sürüklerken satır yerinde taşınır, bırakınca yeni sıra listeye yazılır
+let dg=null;$('pl').ondragstart=e=>{const w=e.target.closest?.('.pr');if(!w||psave)return e.preventDefault();dg=w;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');setTimeout(()=>w.classList.add('dg'))};
+$('pl').ondragover=e=>{if(!dg)return;e.preventDefault();const w=e.target.closest('.pr');if(!w||w===dg)return;const b=w.getBoundingClientRect(),down=!!(dg.compareDocumentPosition(w)&4),mid=b.top+b.height/2;if(down&&e.clientY>mid)w.after(dg);else if(!down&&e.clientY<mid)w.before(dg)};
+$('pl').ondrop=e=>e.preventDefault();
+$('pl').ondragend=e=>{if(!dg)return;dg=null;if(e.dataTransfer.dropEffect!=='none')pd=all('.pr',$('pl')).map(w=>pd[w.dataset.i]);plist()};
+function pform(){const E=$('pe');if(!pd.includes(pc))pc=null;B.toggleAttribute('data-pc',!!pc);if(!pc){E.innerHTML='<div class="em"><b>Bir proje seç</b>Düzenlemek için soldan seç. Sırayı oklarla ya da sürükleyerek değiştir.</div>';return}
+ const p=pc,F=(k,l,ph='',w='')=>`<label class="${w}">${l}<input id="q-${k}" autocomplete="off" placeholder="${ph}"></label>`;
+ E.innerHTML=`<div id="pa"><button class="k" id="pb">Liste</button><button class="k" id="p-hide"></button><button class="k" id="p-del">Sil</button></div><div id="pf"><div>
+ <div class="fd">${F('title','Proje adı','','w')}<label class="w">Açıklama<textarea id="q-text"></textarea></label>${F('tags','Etiketler, virgülle ayır','Unity, C#','w')}${F('status','Durum','Yakında')}${F('link','Bağlantı yazısı','Projeyi aç')}${F('url','Bağlantı adresi','https://','w')}</div>
+ <div class="pa"><button class="k" id="p-img">Görsel seç</button><button class="k" id="p-noimg">Görseli kaldır</button></div>
+ <details><summary>İngilizce karşılıkları</summary><p style="color:var(--mute);margin:0 0 10px">Boş bıraktığın yerde Türkçesi görünür.</p><div class="fd">${F('titleEn','Proje adı','','w')}<label class="w">Açıklama<textarea id="q-textEn"></textarea></label>${F('tagsEn','Etiketler, virgülle ayır','','w')}${F('statusEn','Durum','Coming soon')}${F('linkEn','Bağlantı yazısı','Open project')}</div></details></div>
+ <div id="pv2"><small>Sitede böyle görünür</small><div id="pvc"></div></div></div>`;
+ const show=()=>{$('pvc').innerHTML=pcard(p);$('p-hide').textContent=p.hidden?'Sitede göster':'Sitede gizle';$('p-noimg').hidden=!p.image;$('p-img').textContent=p.image?'Görseli değiştir':'Görsel seç'},ch=()=>{show();plist()};
+ for(const k of['title','text','tags','status','link','url','titleEn','textEn','tagsEn','statusEn','linkEn']){const x=$('q-'+k),t=k.startsWith('tags');x.value=t?p[k].join(', '):p[k];x.oninput=()=>{p[k]=t?[...new Set(x.value.split(',').map(s=>s.trim()).filter(Boolean))]:x.value;ch()}}
+ $('q-url').onchange=e=>{let u=e.target.value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u.replace(/^[\w+.-]*:\/*/,'');e.target.value=p.url=u;ch()};
+ $('pb').onclick=()=>{pc=null;desk2();scrollTo(0,0)};$('p-hide').onclick=()=>{p.hidden=!p.hidden;ch()};
+ $('p-del').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.textContent='Silmek için tekrar bas';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='Sil'}},3500);return}pd=pd.filter(x=>x!==p);pc=null;desk2();toast('Listeden çıkarıldı. Siteye kaydedince silinir.')};
+ $('p-img').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{try{const u=await shrink(f.files[0]),i='j'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);pics[i]=u;p.image='img:'+i;if(pc===p)ch();else plist()}catch(x){toast('Görsel açılamadı. JPEG, PNG ya da WebP dene.')}};f.click()};
+ $('p-noimg').onclick=()=>{p.image='';ch()};show()}
+async function psaveAll(){for(const p of pd)for(const k in p)if(typeof p[k]==='string')p[k]=p[k].trim();const bad=pd.find(p=>!p.title);if(bad){pc=bad;desk2();toast('Projeye bir ad yaz');$('q-title').focus();return}
+ psave=true;$('pe').inert=$('p-new').disabled=true;pstat();
+ try{for(const p of pd){const i=p.image.startsWith('img:')?p.image.slice(4):'';if(i&&pics[i]){const b=await fetch(pics[i]).then(r=>r.blob());await call('img/'+i,{method:'PUT',body:b,headers:{'content-type':b.type}})}}
+  const id=pc?.id;setPj(await(await call('projects',{method:'PUT',body:JSON.stringify({rev,items:pd}),headers:{'content-type':'application/json'}})).json());pd=structuredClone(pj);pc=pd.find(p=>p.id===id)||null;toast('Projeler sitede güncellendi')}
+ catch(e){toast(e?.cancel?'Vazgeçildi, değişiklikler kaydedilmedi':e?.status===409?'Liste başka bir cihazdan değişmiş. Sayfayı yenileyip tekrar düzenle.':e?.status===413?'Görsel çok büyük':e?.status===503?'Sunucuda ADMIN_PASSWORD ayarlanmamış':'Kaydedilemedi. Bağlantını kontrol edip tekrar dene.')}
+ psave=false;$('pe').inert=false;desk2()}
+
 /* giriş filmi: ekrandan çıkınca ve az hareket isteyenlerde durur */
 let off=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true;const V=$('vid');
 function film(){$('dur').textContent=off?L('Oynat','Play'):L('Duraklat','Pause');V.setAttribute('aria-label',L('Gölün kıyısındaki çiçekli çayırda bir tarayıcı penceresi. İçinde yıldızlı gecede oyun geliştiren biri var.','A browser window in a flower meadow by a lake. Inside it, someone makes a game under a starry sky.'));off||!seen?V.pause():V.play().catch(()=>{})}
@@ -378,7 +446,7 @@ const edge=()=>$('side').classList.toggle('on',scrollY>8);addEventListener('scro
 
 /* ---------- başlangıç ---------- */
 setLang(lang);route();
-(async()=>{const[a]=await Promise.all([fetch('api/posts').then(r=>r.ok&&/json/.test(r.headers.get('content-type'))?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d))throw 0;api=true;return d}).catch(()=>fetch('posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])),open().then(async d=>{db=d;local=(await readDb()).map(clean)}).catch(()=>canSave=false)]);site=Array.isArray(a)?a.map(clean).filter(p=>p.id):[];
+(async()=>{const[a]=await Promise.all([fetch('api/posts').then(r=>r.ok&&/json/.test(r.headers.get('content-type'))?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d))throw 0;api=true;return d}).catch(()=>fetch('posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])),open().then(async d=>{db=d;local=(await readDb()).map(clean)}).catch(()=>canSave=false),getPj().catch(()=>{})]);site=Array.isArray(a)?a.map(clean).filter(p=>p.id):[];
  // Yüklenmiş olanların yerel kopyasına gerek yok
  local=local.filter(p=>!site.some(s=>same(s,p))&&!(p.deleted&&!site.some(s=>s.id===p.id)));ready=true;route()})();
 }
