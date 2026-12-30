@@ -3,142 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <title>erdemvontrier.</title>
-<meta name="claude:search" content="A personal portfolio and blog in red and black. A black page with a soft red light that follows the mouse; a fixed left column holds the name, section links and social accounts while about, game projects, blog and contact scroll beside it. Posts can be searched and filtered by tag, and a hidden writing page has a Markdown editor with live preview, drafts, images and file export. Also: developer portfolio, game developer site, static blog with editor.">
+<meta name="claude:search" content="A light, minimalist personal portfolio and blog. A looping 3D film opens the page: a browser window standing in a flower meadow by a lake, showing someone making a game under a starry night sky. Below are about, game and software projects, blog and contact. Posts can be searched and filtered by tag, and a hidden writing page has a Markdown editor with live preview, drafts and images. Also: developer portfolio, game developer site, blog with editor.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="erdemvontrier. – game developer and designer from Bursa, Turkey. Projects, blog and contact.">
-<meta name="theme-color" content="#0c0909">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="erdemvontrier.">
 <meta property="og:description" content="Hayat bulan dijital projeler geliştiriyorum.">
 <meta property="og:image" content="https://erdemvontrier.com/preview.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ee2b2b'/><text x='50' y='68' font-size='50' font-weight='800' text-anchor='middle' font-family='sans-serif' fill='%230c0909'>EB</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2315181b'/><text x='50' y='68' font-size='50' font-weight='800' text-anchor='middle' font-family='sans-serif' fill='%23ffffff'>EB</text></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,100,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0c0909;--up:#191212;--up2:#261a1a;--line:#382626;--ink:#f8efed;--mute:#b9a5a2;--red:#ee2b2b;--hot:#ff6257;--on:#0c0909}
+:root{color-scheme:light;--bg:#fff;--up:#f4f6f7;--up2:#e8ecee;--line:#e2e6e9;--ink:#15181b;--mute:#5b636a;--red:#15181b;--hot:#39742a;--on:#fff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}[hidden]{display:none!important}
-.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;color:#000;padding:10px;z-index:9}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--ink);color:#fff;padding:10px;z-index:9}
 
-/* kimlik paneli */
-#glow{position:fixed;left:-800px;top:-800px;width:1600px;height:1600px;pointer-events:none;background:radial-gradient(closest-side,rgba(238,43,43,.3),rgba(238,43,43,.13) 38%,rgba(238,43,43,.04) 68%,transparent);transform:translate(var(--x,16vw),var(--y,24vh));will-change:transform}[data-v=yaz] #glow{display:none}
-#wrap{position:relative}
-#side{padding:28px max(20px,5vw) 26px}
-#side h1{font-size:clamp(32px,2.7vw,42px);line-height:1;letter-spacing:-.03em;font-stretch:104%;font-weight:750;margin:0}
-#side h1 a{text-decoration:none}#side h1 i{font-style:normal;color:var(--red)}
-#role{font-weight:600;font-size:17px;line-height:1.3;margin:12px 0 4px}
-#say{color:var(--mute);margin:0;max-width:34ch;font-size:15px;line-height:1.5}
-#nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:22px}
-#nav a{font-weight:700;text-decoration:none;display:flex;align-items:center;min-height:44px}
-#soc{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:12px}
-#soc a,#soc button{font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
-#lang{border:2px solid var(--red);border-radius:6px;padding:0 11px;min-height:34px!important}#lang:hover{background:var(--red);color:var(--on)}#soc a:hover{color:var(--hot)}
-main{padding:0 max(20px,5vw)}
-@media(min-width:900px){
- #wrap{display:grid;grid-template-columns:minmax(340px,40%) minmax(0,1fr)}
- #side{position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;display:flex;flex-direction:column;padding:clamp(28px,7vh,76px) clamp(28px,4vw,72px) 30px}
- #nav{flex-direction:column;gap:0;margin:clamp(18px,5vh,48px) 0 auto;align-items:flex-start}
- #nav a{font-size:14px;font-weight:600;min-height:34px}
- #nav a::before{content:"";width:22px;height:1px;background:currentColor;margin-right:12px;transition:width .2s}
- #nav a:hover::before,#nav a[aria-current]::before{width:48px;height:2px}
- #nav a{color:var(--mute)}#nav a:hover,#nav a[aria-current]{color:var(--hot)}
- main{padding:clamp(28px,7vh,76px) clamp(28px,5vw,88px) 60px;max-width:880px}
-}
+/* ust cubuk */
+#side{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px 28px;height:64px;padding:0 max(20px,calc(50% - 560px));background:#fffffff2;border-bottom:1px solid transparent;transition:border-color .2s}
+#side.on{border-color:var(--line)}
+#name{font-weight:650;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+#nav{display:flex;gap:4px}
+#nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:15.5px;font-weight:500;color:var(--mute);text-decoration:none;transition:color .15s}
+#nav a:hover,#nav a[aria-current]{color:var(--ink)}
+#lang{min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:600}#lang:hover{border-color:var(--ink)}
 
-@media(max-width:899px){
- html{scroll-padding-top:62px}
- #wrap{display:flex;flex-direction:column}#side{display:contents}
- #side h1,#role,#say,#soc{margin-inline:max(20px,5vw)}
- #side h1{margin-top:30px;font-size:clamp(30px,8.6vw,46px)}#role{margin-top:10px;margin-bottom:4px}#soc{margin-top:10px;margin-bottom:16px;gap:4px 20px}
- #nav{order:1;position:sticky;top:0;z-index:5;margin:0;padding:0 max(8px,calc(5vw - 12px));display:grid;grid-template-columns:repeat(4,auto);gap:0;background:#0c0909f2;border-block:1px solid var(--line)}
- #nav a{min-height:48px;justify-content:center;font-size:15px;color:var(--mute);box-shadow:inset 0 0 0 transparent}
- #nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--red)}
- main{order:2}section{padding:36px 0 26px}#hakkimda{padding-top:30px}
- #glow{left:-600px;top:-600px;width:1200px;height:1200px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
- .cp,.toc button{min-height:40px}
-}
-@media(max-width:899px) and (min-width:620px){.po h3{font-size:24px}}
-@media(max-width:359px){#nav a{font-size:14px}}
+/* giris */
+#hero{background:linear-gradient(#fff,#d9e7f1 34%)}
+#hi{text-align:center;padding:clamp(28px,4.6vh,64px) 20px 0;position:relative;z-index:1}
+#role{color:var(--mute);font-weight:500;margin:0 0 14px}
+h1{font-size:clamp(36px,4.6vw,64px);line-height:1.04;letter-spacing:-.04em;font-weight:600;margin:0 auto;max-width:15em;text-wrap:balance}
+#go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.bt{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;background:var(--ink);color:#fff;transition:background .15s}.bt:hover{background:#363c42}
+.bt.o{background:#fff;color:var(--ink)}.bt.o:hover{background:#eef2f4}
+#film{position:relative;margin-top:-26px}
+#film video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:1100px;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 7%);mask:linear-gradient(transparent,#000 7%)}
+#film::after{content:"";position:absolute;inset:auto 0 -1px;height:15%;background:linear-gradient(#fff0,#fff);pointer-events:none}
+#dur{position:absolute;z-index:1;right:max(20px,calc(50% - 560px));bottom:9%;min-height:40px;padding:0 16px;border-radius:99px;background:#ffffffd9;font-size:14px;font-weight:600}#dur:hover{background:#fff}
 
-/* ana sayfa */
-section{padding:44px 0 34px}@media(min-width:900px){section:first-child{padding-top:0}section{padding:52px 0}}
-h2{font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacing:-.025em;font-stretch:108%;font-weight:800;margin:0 0 22px}
-#hakkimda p{font-size:clamp(20px,1.9vw,25px);line-height:1.42;margin:0 0 24px;text-wrap:pretty}
+/* bolumler */
+.in,#page,footer{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:clamp(48px,7vw,92px) 0}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:600;margin:0 0 30px}
+#hakkimda p{font-size:clamp(23px,2.9vw,36px);line-height:1.32;letter-spacing:-.022em;font-weight:500;margin:0 0 30px;max-width:27em;text-wrap:pretty}
 .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
-.tags li,.chip{background:#4a1416;color:#ffc9c3;border-radius:5px;padding:3px 11px;font-size:14px;font-weight:600}
-.pj{display:grid;gap:18px;padding:22px 0;text-decoration:none;border-top:1px solid var(--line)}
-.pj:last-child{border-bottom:1px solid var(--line)}
-@media(min-width:620px){.pj{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:26px;align-items:start}}
-.pj .im{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--up)}
-.pj img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.pj h3{font-size:25px;line-height:1.1;letter-spacing:-.015em;font-weight:800;margin:0 0 8px}
-.pj p{margin:0 0 14px;color:var(--mute);font-size:16px;line-height:1.55}
-.pj .st{font:600 14px/1.5 "JetBrains Mono",monospace;color:var(--hot);margin:0 0 6px}
-.pj .lk{display:block;margin-top:14px;font-weight:700;color:var(--hot);text-decoration:underline;text-underline-offset:5px}
-a.pj:hover h3{color:var(--hot)}a.pj:hover img{transform:scale(1.04)}
-#vel{display:grid;place-items:center;background:#3a0a0c;height:100%;overflow:hidden}
-.pj .im>svg,#vel svg{width:100%;height:100%;display:block}
-#mail{font-size:clamp(20px,2.7vw,33px);font-weight:800;letter-spacing:-.02em;color:var(--hot);text-underline-offset:7px;text-decoration-thickness:3px;overflow-wrap:anywhere;line-height:1.3}
-#mail:hover{color:#fff}#iletisim p{margin:0 0 16px;max-width:46ch}
-footer{color:var(--mute);font-size:14px;padding:22px 0 34px}
+.tags li,.chip{background:var(--up);border-radius:99px;padding:4px 13px;font-size:14px;font-weight:500}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
+.pj{display:block;text-decoration:none}
+.pj .im{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--up);margin-bottom:20px}
+.pj img,.pj .im svg{width:100%;height:100%;object-fit:cover;display:block}.pj img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#vel{height:100%}
+.pj .st{display:block;font-size:15px;font-weight:500;color:var(--hot);margin:0 0 4px}
+.pj h3{font-size:25px;line-height:1.15;letter-spacing:-.025em;font-weight:600;margin:0 0 6px}
+.pj p{margin:0 0 14px;color:var(--mute);max-width:44ch}
+.pj .lk{display:inline-block;margin-top:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+a.pj:hover img{transform:scale(1.03)}a.pj:hover .lk{color:var(--hot)}
+#iletisim p{margin:0 0 22px;max-width:46ch;color:var(--mute);font-size:19px}
+#mail{font-size:clamp(20px,4.3vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.2;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:var(--line);overflow-wrap:anywhere;transition:text-decoration-color .2s}#mail:hover{text-decoration-color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;color:var(--mute);font-size:15px;padding:22px 0 34px;border-top:1px solid var(--line)}
+footer>span{margin-right:auto}footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}footer a:hover{color:var(--ink)}
+#page{padding:40px 0 70px;min-height:70vh}#page>*{max-width:760px;margin-inline:auto}#page>.back{display:flex}
+@media(max-width:1100px){#film{margin-top:0}}
+@media(max-width:760px){
+ html{scroll-padding-top:96px}
+ #side{flex-wrap:wrap;height:auto;gap:0;padding:8px 20px 0}#nav{order:3;width:100%;justify-content:space-between;margin:0 -8px;width:calc(100% + 16px)}#nav a{padding:0 8px}
+ #hi{padding-top:34px}#film{margin-top:8px}#film video{aspect-ratio:6/5}
+ #grid{grid-template-columns:minmax(0,1fr);gap:44px}
+}
 
 /* blog */
-.none{background:var(--up);border-radius:10px;padding:30px 26px}.none b{display:block;font-size:21px;line-height:1.2;margin-bottom:6px}.none span{color:var(--mute)}
+.none{background:var(--up);border-radius:18px;padding:30px 26px}.none b{display:block;font-weight:600;font-size:21px;line-height:1.2;margin-bottom:6px}.none span{color:var(--mute)}
 .po{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 22px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
-.po h3{margin:0;font-size:22px;line-height:1.18;font-weight:750;letter-spacing:-.01em}.po:hover h3{color:var(--hot)}
+.po h3{margin:0;font-size:22px;line-height:1.18;font-weight:600;letter-spacing:-.02em}.po:hover h3{color:var(--hot)}
 .po p{margin:4px 0 0;color:var(--mute);font-size:16px;line-height:1.5}.po small{color:var(--mute);font-size:14px;display:block;margin-top:8px}
-.po img{width:132px;height:88px;object-fit:cover;border-radius:6px;grid-column:2;grid-row:1/4}
+.po h3,.po p,.po small{grid-column:1}.po img{width:132px;height:88px;object-fit:cover;border-radius:6px;grid-column:2;grid-row:1/4}
 @media(max-width:520px){.po img{width:86px;height:86px}}
-.more,.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--hot);text-underline-offset:5px}
+.more,.back{display:inline-flex;margin-right:18px;align-items:center;min-height:44px;font-weight:700;color:var(--hot);text-underline-offset:5px}
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.fl input{flex:1 1 220px;height:46px;background:var(--up);border:1px solid var(--line);border-radius:7px;padding:0 14px}
 .chip{min-height:46px;padding:0 15px}.chip[aria-pressed=true]{background:var(--red);color:var(--on)}
-.loc{background:#4a1416;border-radius:7px;padding:9px 14px;font-size:15px;margin:0 0 18px}
-#post h1,.prev h1.ti{font-size:clamp(33px,4.3vw,56px);line-height:1.02;letter-spacing:-.03em;font-stretch:108%;font-weight:850;margin:8px 0 14px;text-wrap:balance}
+.loc{background:#eaf3e4;border-radius:7px;padding:9px 14px;font-size:15px;margin:0 0 18px}
+#post h1,.prev h1.ti{font-size:clamp(33px,4.3vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:8px 0 14px;text-wrap:balance}
 .meta{color:var(--mute);font-size:15px;margin:0 0 24px}
 .cov{width:100%;border-radius:10px;display:block;margin-bottom:28px}
 .toc{background:var(--up);border-radius:8px;padding:14px 20px;margin-bottom:26px;display:grid;justify-items:start}.toc button{min-height:34px;text-align:left;font-weight:600}.toc button:hover{color:var(--hot)}
 .md{font-size:18px;line-height:1.72;overflow-wrap:break-word}.md>:first-child{margin-top:0}
-.md h1,.md h2,.md h3{line-height:1.15;letter-spacing:-.02em;font-stretch:104%;font-weight:800;margin:1.7em 0 .55em}.md h1{font-size:32px}.md h2{font-size:28px}.md h3{font-size:22px}
+.md h1,.md h2,.md h3{line-height:1.15;letter-spacing:-.025em;font-weight:600;margin:1.7em 0 .55em}.md h1{font-size:32px}.md h2{font-size:28px}.md h3{font-size:22px}
 .md a{color:var(--hot);text-underline-offset:4px}.md img{max-width:100%;border-radius:8px;display:block;margin:26px auto}
 .md blockquote{margin:26px 0;background:var(--up);border-radius:8px;padding:16px 22px;font-size:20px;font-style:italic}.md blockquote p{margin:0}
 .md code{font:.86em "JetBrains Mono",monospace;background:var(--up2);border-radius:4px;padding:2px 6px}
 .md pre{position:relative;background:var(--up);border-radius:8px;padding:18px;overflow-x:auto;line-height:1.55}.md pre code{background:none;padding:0;font-size:14px}
-.cp{position:absolute;right:8px;top:8px;background:var(--up2);border-radius:5px;padding:4px 10px;font-size:13px;font-weight:600}.cp:hover{background:var(--red);color:var(--on)}
-.md hr{border:0;height:3px;width:70px;background:var(--red);margin:36px 0}.md .tb{overflow-x:auto}.md table{border-collapse:collapse;min-width:60%}.md td,.md th{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;text-align:left}
+.cp{position:absolute;right:8px;top:8px;background:var(--up2);border-radius:5px;padding:4px 10px;font-size:13px;font-weight:600}.cp:hover{background:var(--ink);color:#fff}
+.md hr{border:0;height:1px;background:var(--line);margin:36px 0}.md .tb{overflow-x:auto}.md table{border-collapse:collapse;min-width:60%}.md td,.md th{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;text-align:left}
 .md li:has(>input){list-style:none;margin-left:-22px}.md input{accent-color:var(--red);width:16px;height:16px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);margin-top:44px;padding-top:20px}.pn a{text-decoration:none;font-weight:700;line-height:1.3}.pn a:hover{color:var(--hot)}.pn small{display:block;color:var(--mute);font-weight:400}.pn a:last-child{text-align:right;grid-column:2}
 
 /* yazı masası */
 [data-v=yaz] #wrap{display:none}#desk,[data-v=yaz][data-lock] #desk{display:none}
 [data-v=yaz] #desk{display:grid;grid-template:"h h" auto "l e" minmax(0,1fr)/250px minmax(0,1fr);height:100vh;height:100dvh;font-size:15px;line-height:1.45}
-#dh{grid-area:h;background:var(--red);color:var(--on);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 16px}
-#dh :focus-visible{outline-color:#000}#dh b{font-size:19px;font-weight:850;font-stretch:108%;margin-right:auto}#dh a{font-weight:700;margin-right:6px}
-.k{min-height:40px;padding:0 14px;border-radius:6px;font-weight:700;background:var(--up2);color:var(--ink);white-space:nowrap}.k:hover{background:#4a3030}.k:disabled{opacity:.4;cursor:default}
-#dh .k{background:var(--on);color:#fff}#dh .k:hover{background:#3a0a0c}.k.r{background:var(--red);color:var(--on)}.k.r:hover{background:var(--hot)}
+#dh{grid-area:h;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 16px}
+#dh b{font-size:19px;font-weight:650;letter-spacing:-.02em;margin-right:auto}#dh a{font-weight:700;margin-right:6px}
+.k{min-height:40px;padding:0 14px;border-radius:6px;font-weight:700;background:var(--up2);color:var(--ink);white-space:nowrap}.k:hover{background:#d9dfe2}.k:disabled{opacity:.4;cursor:default}
+.k.r{background:var(--red);color:var(--on)}.k.r:hover{background:#363c42}
 #dl{grid-area:l;background:var(--up);overflow:auto;padding:12px}
 #dl .k.r{width:100%;margin-bottom:10px}
-#dl .it{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:6px;margin-bottom:3px}.it:hover{background:var(--up2)}.it[aria-current]{background:#5a1719}
-.it b{display:block;line-height:1.25}.it small{font-size:13px;color:var(--mute)}.it[aria-current] small{color:#ffc9c3}
+#dl .it{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:6px;margin-bottom:3px}.it:hover{background:var(--up2)}.it[aria-current]{background:#dcebd3}
+.it b{display:block;line-height:1.25}.it small{font-size:13px;color:var(--mute)}.it[aria-current] small{color:#3f4a3a}
 #de{grid-area:e;overflow:auto;display:flex;flex-direction:column}
-#de .em{margin:auto;text-align:center;padding:30px;max-width:46ch}#de .em b{font-size:27px;line-height:1.1;display:block;margin-bottom:10px;font-weight:800}
+#de .em{margin:auto;text-align:center;padding:30px;max-width:46ch}#de .em b{font-size:27px;line-height:1.1;display:block;margin-bottom:10px;font-weight:650}
 #fm{display:flex;flex-direction:column;flex:1;padding:16px 20px;gap:10px}
-#f-title{background:none;border:0;font-size:clamp(25px,2.8vw,36px);font-weight:850;letter-spacing:-.025em;padding:2px 0;outline-offset:2px;width:100%}
+#f-title{background:none;border:0;font-size:clamp(25px,2.8vw,36px);font-weight:650;letter-spacing:-.025em;padding:2px 0;outline-offset:2px;width:100%}
 .fd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:9px}
 .fd label{display:grid;gap:3px;font-size:13px;color:var(--mute);font-weight:600}.fd .w{grid-column:1/-1}
 .fd input{height:40px;font-size:16px;background:var(--up);border:1px solid var(--line);border-radius:6px;padding:0 11px;color:var(--ink);width:100%}
 #bar2{display:flex;flex-wrap:wrap;gap:3px;background:var(--up);border-radius:7px;padding:4px;position:sticky;top:0;z-index:2}
-#bar2 button{min-width:38px;height:38px;padding:0 9px;border-radius:5px;font-weight:700}#bar2 button:hover,#bar2 button[aria-pressed=true]{background:#5a1719}
+#bar2 button{min-width:38px;height:38px;padding:0 9px;border-radius:5px;font-weight:700}#bar2 button:hover,#bar2 button[aria-pressed=true]{background:#dcebd3}
 #pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:340px}
 #f-body{width:100%;height:100%;min-height:340px;resize:none;background:var(--up);border:1px solid var(--line);border-radius:7px;padding:16px;font:16px/1.65 "JetBrains Mono",monospace}
 .prev{overflow:auto;border:1px solid var(--line);border-radius:7px;padding:18px 22px;max-height:calc(100dvh - 190px)}.prev .md{font-size:17px}.prev h1.ti{font-size:32px}
 [data-m=yaz] #pair,[data-m=oku] #pair{grid-template-columns:1fr}[data-m=yaz] .prev,[data-m=oku] #f-body{display:none}
 #act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#act span{color:var(--mute);margin-left:auto;font-size:14px}
-#dh .n{background:var(--on);color:#fff;border-radius:5px;padding:3px 9px;font-size:13px;font-weight:600}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#000;font-weight:600;border-radius:8px;padding:11px 18px;z-index:9;max-width:calc(100% - 32px);font-size:15px}
+#dh .n{background:#dcebd3;border-radius:5px;padding:3px 9px;font-size:13px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;border-radius:8px;padding:11px 18px;z-index:9;max-width:calc(100% - 32px);font-size:15px}
 #a-back{display:none}summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:8px}summary::before{content:"+";color:var(--hot);font-size:20px;width:14px}[open]>summary::before{content:"−"}
 @media(max-width:900px){
  [data-v=yaz] #desk{display:block;height:auto}#dl{overflow:visible;background:none;padding:16px}#dl .it{padding:13px 14px;background:var(--up);margin-bottom:7px;font-size:17px}
@@ -149,8 +139,8 @@ footer{color:var(--mute);font-size:14px;padding:22px 0 34px}
  #bar2{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:5px 16px;border-radius:0}#bar2 button{flex:none;min-width:44px;background:var(--up2)}
  #f-body{min-height:56dvh;font-size:16px}.k{padding:0 13px}
 }
-#ask{border:0;border-radius:12px;background:var(--up);color:var(--ink);padding:26px;width:min(420px,calc(100% - 32px));box-shadow:0 20px 80px #000}#ask::backdrop{background:#000b}
-#ask b{font-size:24px;line-height:1.15;display:block;font-weight:800}#ask p{margin:8px 0 16px;color:var(--mute);font-size:16px;line-height:1.5}
+#ask{border:0;border-radius:12px;background:#fff;color:var(--ink);padding:26px;width:min(420px,calc(100% - 32px));box-shadow:0 20px 80px #15181b40}#ask::backdrop{background:#15181b66}
+#ask b{font-size:24px;line-height:1.15;display:block;font-weight:650}#ask p{margin:8px 0 16px;color:var(--mute);font-size:16px;line-height:1.5}
 #ask input[type=password]{width:100%;height:48px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:0 13px;font-size:17px}
 #ask label{display:flex;gap:9px;align-items:center;min-height:48px;font-size:16px}#ask label input{width:19px;height:19px;accent-color:var(--red)}#ask div{display:flex;gap:8px;margin-top:8px}#ask .er{color:var(--hot);margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -158,41 +148,48 @@ footer{color:var(--mute);font-size:14px;padding:22px 0 34px}
 </head>
 <body data-v="ev" data-m="iki">
 <a class="skip" href="#hakkimda" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
-<div id="glow" aria-hidden="true"></div>
 <div id="wrap">
   <header id="side">
-    <h1><a href="#hakkimda">erdemvontrier<i>.</i></a></h1>
-    <div id="role" data-tr="Geliştirici ve tasarımcı" data-en="Developer and designer">Geliştirici ve tasarımcı</div>
-    <p id="say" data-tr="Hayat bulan dijital projeler geliştiriyorum." data-en="I build digital projects that come to life.">Hayat bulan dijital projeler geliştiriyorum.</p>
+    <a id="name" href="#ust">erdemvontrier.</a>
     <nav id="nav"><a href="#hakkimda" data-tr="Hakkımda" data-en="About">Hakkımda</a><a href="#projeler" data-tr="Projeler" data-en="Projects">Projeler</a><a href="#blog">Blog</a><a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a></nav>
-    <div id="soc"><a href="https://github.com/erdemvontrier" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://erdemvontrier.itch.io" target="_blank" rel="noopener noreferrer">itch.io</a><a href="https://instagram.com/erdemvontrier" target="_blank" rel="noopener noreferrer">Instagram</a><button id="lang">EN</button></div>
+    <button id="lang">EN</button>
   </header>
   <main>
     <div id="home">
+      <div id="hero">
+        <div id="hi">
+          <p id="role" data-tr="Geliştirici ve tasarımcı" data-en="Developer and designer">Geliştirici ve tasarımcı</p>
+          <h1 data-tr="Hayat bulan dijital projeler geliştiriyorum." data-en="I build digital projects that come to life.">Hayat bulan dijital projeler geliştiriyorum.</h1>
+          <div id="go"><a class="bt" href="#projeler" data-tr="Projelere bak" data-en="See projects">Projelere bak</a><a class="bt o" href="#iletisim" data-tr="Bana yaz" data-en="Get in touch">Bana yaz</a></div>
+        </div>
+        <div id="film"><video id="vid" autoplay muted loop playsinline poster="sahne.webp" width="1600" height="900"><source src="sahne-mobil.mp4" type="video/mp4" media="(max-width:760px)"><source src="sahne.mp4" type="video/mp4"></video><button id="dur"></button></div>
+      </div>
+      <div class="in">
       <section id="hakkimda" aria-label="Hakkımda">
         <p data-tr="Oyun yapmayı seven bir geliştirici ve tasarımcıyım. Kolay başlanan ama bırakması zor, küçük ve cilalı fikirleri severim. Yaratıcı fikirleri etkileşimli deneyimlere dönüştürüyorum." data-en="I'm a developer and designer who loves making games. I like small, polished ideas that are easy to pick up and hard to put down. I turn creative ideas into interactive experiences.">Oyun yapmayı seven bir geliştirici ve tasarımcıyım. Kolay başlanan ama bırakması zor, küçük ve cilalı fikirleri severim. Yaratıcı fikirleri etkileşimli deneyimlere dönüştürüyorum.</p>
         <ul class="tags"><li>Unity</li><li>C#</li><li>C++</li><li>HTML / CSS / JS</li><li data-tr="Oyun tasarımı" data-en="Game design">Oyun tasarımı</li><li>Git</li></ul>
       </section>
-      <section id="projeler"><h2 data-tr="Projeler" data-en="Projects">Projeler</h2>
-        <div class="pj"><div class="im"><svg viewBox="0 0 320 200" role="img" aria-label="Database"><rect width="320" height="200" fill="#3a0a0c"/><text x="160" y="107" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="24" letter-spacing="-.4" fill="#f8efed">database</text></svg></div>
-          <div><p class="st" data-tr="// Yakında" data-en="// Coming soon">// Yakında</p><h3 data-tr="Toptan Sipariş Sistemi" data-en="Wholesale Order System">Toptan Sipariş Sistemi</h3><p data-tr="Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor." data-en="A database project for clothing wholesalers. Businesses order online and stock updates automatically.">Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor.</p>
+      <section id="projeler"><h2 data-tr="Projeler" data-en="Projects">Projeler</h2><div id="grid">
+        <div class="pj"><div class="im"><svg viewBox="0 0 320 200" role="img" aria-label="Database"><rect width="320" height="200" fill="#dbe8f1"/><text x="160" y="107" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="24" letter-spacing="-.7" fill="#15181b">database</text></svg></div>
+          <div><p class="st" data-tr="Yakında" data-en="Coming soon">Yakında</p><h3 data-tr="Toptan Sipariş Sistemi" data-en="Wholesale Order System">Toptan Sipariş Sistemi</h3><p data-tr="Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor." data-en="A database project for clothing wholesalers. Businesses order online and stock updates automatically.">Giyim toptancıları için veritabanı projesi. İşletmeler web üzerinden sipariş veriyor, stok kendiliğinden güncelleniyor.</p>
           <ul class="tags"><li>MS SQL Server</li><li>ASP.NET Core</li><li data-tr="Veritabanı" data-en="Database">Veritabanı</li><li>Web</li></ul></div></div>
         <a class="pj" href="https://erdemvontrier.itch.io/absorb" target="_blank" rel="noopener noreferrer"><div class="im"><img src="absorb.webp" alt="Absorb" width="1919" height="1079"></div>
           <div><h3>Absorb</h3><p data-tr="Bir aksiyon deneyimi. Zorlu koşullarda hayatta kal ve güçlen." data-en="An action experience. Survive and thrive in harsh conditions.">Bir aksiyon deneyimi. Zorlu koşullarda hayatta kal ve güçlen.</p><ul class="tags"><li>Unity</li><li>C#</li><li data-tr="Aksiyon" data-en="Action">Aksiyon</li></ul><span class="lk" data-tr="itch.io'da oyna" data-en="Play on itch.io">itch.io'da oyna</span></div></a>
         <a class="pj" href="https://aeternmstudios.itch.io/bubble-up-adventures" target="_blank" rel="noopener noreferrer"><div class="im"><img src="bubble-up.png" alt="Bubble Up" width="315" height="250"></div>
           <div><h3>Bubble Up</h3><p data-tr="Balonunu engellerin arasından geçirdiğin hızlı tempolu bir mobil oyun. Öğrenmesi kolay, ustalaşması zor." data-en="A fast-paced mobile game where you steer your bubble through obstacles. Easy to learn, difficult to master.">Balonunu engellerin arasından geçirdiğin hızlı tempolu bir mobil oyun. Öğrenmesi kolay, ustalaşması zor.</p><ul class="tags"><li>libGDX</li><li>Java</li><li data-tr="Mobil" data-en="Mobile">Mobil</li></ul><span class="lk" data-tr="itch.io'da oyna" data-en="Play on itch.io">itch.io'da oyna</span></div></a>
         <!-- Görselin hazır olunca #vel kutusunu <img src="velmora.webp" alt="VELMORA"> ile değiştir -->
-        <div class="pj"><div class="im"><div id="vel"><svg viewBox="0 0 320 200" role="img" aria-label="VELMORA"><rect width="320" height="200" fill="#3a0a0c"/><circle cx="160" cy="92" r="68" fill="#ee2b2b"/><path d="M0 142 34 128 60 138 92 118 124 136 160 124 198 138 232 116 262 136 292 126 320 140V200H0z" fill="#1d0708"/><g transform="rotate(24 160 132)" fill="#0c0909"><circle cx="160" cy="31" r="5"/><path d="M157.500 34h5v17h-5zM143 47q17 7 34 0l2 5q-19 8-38 0zM154.500 54h11l-1.500 84h-8z"/></g><path d="M118 134 134 128 160 120 184 131 200 140V160H118z" fill="#1d0708"/><path d="M0 160 70 150 150 158 240 148 320 158V200H0z" fill="#0c0909"/><text x="160" y="186" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="23" letter-spacing="7" fill="#f8efed">VELMORA</text></svg></div></div>
-          <div><p class="st" data-tr="// Geliştiriliyor, 2027'de bitmesi planlanıyor" data-en="// In development, planned for 2027">// Geliştiriliyor, 2027'de bitmesi planlanıyor</p><h3>VELMORA</h3><p data-tr="Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor." data-en="A 2D souls-like game I'm making in Unity. Designed for desktop and mobile.">Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor.</p>
+        <div class="pj"><div class="im"><div id="vel"><svg viewBox="0 0 320 200" role="img" aria-label="VELMORA"><rect width="320" height="200" fill="#24407c"/><circle cx="160" cy="92" r="68" fill="#f6ead0"/><path d="M0 142 34 128 60 138 92 118 124 136 160 124 198 138 232 116 262 136 292 126 320 140V200H0z" fill="#172a59"/><g transform="rotate(24 160 132)" fill="#0e1b3f"><circle cx="160" cy="31" r="5"/><path d="M157.500 34h5v17h-5zM143 47q17 7 34 0l2 5q-19 8-38 0zM154.500 54h11l-1.500 84h-8z"/></g><path d="M118 134 134 128 160 120 184 131 200 140V160H118z" fill="#172a59"/><path d="M0 160 70 150 150 158 240 148 320 158V200H0z" fill="#0e1b3f"/><text x="160" y="186" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="650" font-size="23" letter-spacing="7" fill="#f6ead0">VELMORA</text></svg></div></div>
+          <div><p class="st" data-tr="Geliştiriliyor, 2027'de bitmesi planlanıyor" data-en="In development, planned for 2027">Geliştiriliyor, 2027'de bitmesi planlanıyor</p><h3>VELMORA</h3><p data-tr="Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor." data-en="A 2D souls-like game I'm making in Unity. Designed for desktop and mobile.">Unity ile geliştirdiğim 2D souls-like oyun. Masaüstü ve mobil için tasarlanıyor.</p>
           <ul class="tags"><li>Unity</li><li>2D</li><li>Souls-like</li><li data-tr="Masaüstü" data-en="Desktop">Masaüstü</li><li data-tr="Mobil" data-en="Mobile">Mobil</li></ul></div></div>
-      </section>
+      </div></section>
       <section id="blog"><h2>Blog</h2><div id="last"></div></section>
       <section id="iletisim"><h2 data-tr="Konuşalım" data-en="Let's talk">Konuşalım</h2>
         <p data-tr="Bana ulaşmanın en hızlı yolu e-posta. Düzenli bakıyorum, en kısa sürede dönerim." data-en="The fastest way to reach me is email. I check it regularly and reply as soon as I can.">Bana ulaşmanın en hızlı yolu e-posta. Düzenli bakıyorum, en kısa sürede dönerim.</p>
         <a id="mail" href="mailto:merdemboyukdikmen@gmail.com">merdemboyukdikmen@gmail.com</a></section>
+      </div>
     </div>
     <div id="page" hidden></div>
-    <footer>© 2026 erdemvontrier. Bursa, <span data-tr="Türkiye" data-en="Turkey">Türkiye</span></footer>
+    <footer><span data-tr="© 2026 erdemvontrier. Bursa, Türkiye" data-en="© 2026 erdemvontrier. Bursa, Turkey">© 2026 erdemvontrier. Bursa, Türkiye</span><a href="https://github.com/erdemvontrier" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://erdemvontrier.itch.io" target="_blank" rel="noopener noreferrer">itch.io</a><a href="https://instagram.com/erdemvontrier" target="_blank" rel="noopener noreferrer">Instagram</a></footer>
   </main>
 </div>
 
@@ -265,14 +262,14 @@ const SEC=['hakkimda','projeler','blog','iletisim'];
 function mark(id){all('#nav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
 let lock='';for(const e of['wheel','touchmove','keydown'])addEventListener(e,()=>lock='',{passive:true});
 $('nav').onclick=e=>{const a=e.target.closest('a');if(a){lock=a.hash.slice(1);if(B.dataset.v==='ev')mark(lock)}};
-function spy(){if(B.dataset.v!=='ev')return;if(lock)return mark(lock);let c=SEC[0];for(const s of SEC)if($(s).getBoundingClientRect().top<innerHeight*.4&&scrollY>60)c=s;if(scrollY>60&&innerHeight+scrollY>document.documentElement.scrollHeight-6)c='iletisim';mark(c)}
+function spy(){if(B.dataset.v!=='ev')return;if(lock)return mark(lock);let c='';for(const s of SEC)if($(s).getBoundingClientRect().top<innerHeight*.4&&scrollY>60)c=s;if(scrollY>60&&innerHeight+scrollY>document.documentElement.scrollHeight-6)c='iletisim';mark(c)}
 addEventListener('scroll',spy,{passive:true});
 function route(){const h=location.hash.slice(1),was=B.dataset.v,v=h==='yaz'?'yaz':h==='yazilar'?'liste':h.startsWith('yazi-')?'yazi':'ev';B.dataset.v=v;
  $('home').hidden=v!=='ev';$('page').hidden=v==='ev'||v==='yaz';document.title=v==='yazi'?(pub().find(p=>p.slug===h.slice(5))?.title||'Blog'):v==='yaz'?'Yazı masası':'erdemvontrier.';
  if(v==='yaz')return gate();
  if($('ask').open)$('ask').close();
- if(v==='ev'){last();if(was!=='ev'){const s=SEC.includes(h)?$(h):null;s&&h!=='hakkimda'?s.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}spy()}
- else{mark('blog');v==='liste'?list():read(h.slice(5));const y=innerWidth<900?$('page').offsetTop:0;scrollTo({top:y,behavior:'instant'})}}
+ if(v==='ev'){last();if(was!=='ev'){const s=SEC.includes(h)?$(h):null;s?s.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}spy()}
+ else{mark('blog');v==='liste'?list():read(h.slice(5));scrollTo({top:0,behavior:'instant'})}}
 addEventListener('hashchange',route);
 /* Yazı masası şifreden sonra açılır. Asıl koruma sunucuda: şifresiz hiçbir şey yayınlanamaz. */
 let ready=false,checked=false;
@@ -283,7 +280,7 @@ function gate(){const here=()=>location.hash==='#yaz',lock=v=>B.toggleAttribute(
  if(pass()){enter();if(!checked){checked=true;hit('auth',{method:'POST'},pass()).then(r=>{if(r.status===401){flush();forget();checked=false;if(here())gate()}}).catch(()=>{})}return}
  lock(true);if(!$('ask').open)ask().then(()=>{checked=true;enter()},()=>{if(here())location.hash='blog'})}
 function setLang(l){lang=document.documentElement.lang=l;ls('lang',l);all('[data-tr]').forEach(e=>e.textContent=e.dataset[l]);$('lang').textContent=l==='tr'?'EN':'TR';$('lang').setAttribute('aria-label',l==='tr'?'Switch to English':'Türkçeye geç')}
-$('lang').onclick=()=>{setLang(lang==='tr'?'en':'tr');last();if(B.dataset.v==='liste')list();if(B.dataset.v==='yazi')read(location.hash.slice(6))};
+$('lang').onclick=()=>{setLang(lang==='tr'?'en':'tr');film();last();if(B.dataset.v==='liste')list();if(B.dataset.v==='yazi')read(location.hash.slice(6))};
 
 /* ---------- yazı masası ---------- */
 function dl(){const a=merged().sort((x,y)=>y.updated-x.updated);$('items').innerHTML=a.map(p=>`<button class="it" data-id="${esc(p.id)}" ${cur?.id===p.id?'aria-current="true"':''}><b>${esc(p.title||'Başlıksız')}</b><small>${p.status==='draft'?'Taslak':isLoc(p)?(api&&site.some(s=>s.id===p.id)?'Yayında, son değişiklikler yayınlanmadı':'Siteye yüklenmedi'):'Yayında'}</small></button>`).join('');
@@ -372,10 +369,12 @@ $('bak').onclick=async()=>{await flush();const a=structuredClone(merged());
 $('imp').onclick=()=>{$('impf').value='';$('impf').click()};
 $('impf').onchange=async e=>{try{await flush();const a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a))throw 0;let n=0;for(const r of a){const p=clean(r);if(!p.id)continue;const i=local.findIndex(x=>x.id===p.id);if(i<0)local.push(p);else if(p.updated>local[i].updated)local[i]=p;else continue;n++}await store();cur=null;dl();editor();toast(n+' yazı yüklendi')}catch(x){toast('Bu dosya bir blog yedeği değil')}};
 
-/* fareyi izleyen ışık */
-const lit=e=>{const g=$('glow').style;g.setProperty('--x',e.clientX+'px');g.setProperty('--y',e.clientY+'px')};
-addEventListener('pointermove',e=>e.pointerType!=='touch'&&lit(e),{passive:true});
-addEventListener('touchstart',e=>lit(e.touches[0]),{passive:true});addEventListener('touchmove',e=>lit(e.touches[0]),{passive:true});
+/* giriş filmi: ekrandan çıkınca ve az hareket isteyenlerde durur */
+let off=matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true;const V=$('vid');
+function film(){$('dur').textContent=off?L('Oynat','Play'):L('Duraklat','Pause');V.setAttribute('aria-label',L('Gölün kıyısındaki çiçekli çayırda bir tarayıcı penceresi. İçinde yıldızlı gecede oyun geliştiren biri var.','A browser window in a flower meadow by a lake. Inside it, someone makes a game under a starry sky.'));off||!seen?V.pause():V.play().catch(()=>{})}
+$('dur').onclick=()=>{off=!off;film()};
+const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;film()});io.observe(V);
+const edge=()=>$('side').classList.toggle('on',scrollY>8);addEventListener('scroll',edge,{passive:true});edge();
 
 /* ---------- başlangıç ---------- */
 setLang(lang);route();
